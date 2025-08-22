@@ -1,0 +1,51 @@
+# A simple calculator program in Aplos
+func add(a : int, b : int) : int
+    ^ a + b
+end
+
+func multiply(a : int, b : int) : int
+    ^ a * b
+end
+
+func subtract(a : int, b : int) : int
+    ^ a - b
+end
+
+func init()
+    println("Here is the Aplos calculator!")
+
+    -- get first number
+    println("Enter num 1:")
+    num1 = toInt(input())
+    if num1 == null then
+        warn("Invalid input for num1")
+        ^ null
+    end
+
+    -- get second number
+    println("Enter num 2:")
+    num2 = toInt(input())
+    if num2 == null then
+        warn("Invalid input for num2")
+        ^ null
+    end
+
+    -- get operation
+    println("What operation? (add, subtract, multiply)")
+    operation = input() : string
+
+    -- calculate
+    switch operation
+        case "add":
+            result = add(num1, num2)
+        case "subtract":
+            result = subtract(num1, num2)
+        case "multiply":
+            result = multiply(num1, num2)
+        default:
+            warn("Unknown operation: " .. operation)
+            ^ null
+    end
+
+    println("Result: " .. result)
+end
